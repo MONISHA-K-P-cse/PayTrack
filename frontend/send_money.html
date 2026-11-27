@@ -11,7 +11,9 @@
   <!-- Navigation -->
   <nav class="navbar">
     <a href="/dashboard.html" class="nav-brand">
-      Pay<span>Track</span>
+      <div class="nav-logo-icon">⚡</div>
+      <div>Pay<span>Track</span></div>
+      <span class="nav-badge">P2P Rail</span>
     </a>
     <ul class="nav-links">
       <li><a href="/dashboard.html">Dashboard</a></li>
@@ -19,75 +21,116 @@
       <li><a href="/transactions.html">Transactions</a></li>
     </ul>
     <div class="nav-user">
-      <span id="nav-user-info">Loading user...</span>
+      <div class="nav-user-pill">
+        <div class="nav-user-avatar">👤</div>
+        <span id="nav-user-info">Loading session...</span>
+      </div>
       <button id="nav-logout-btn" class="btn-logout">Logout</button>
     </div>
   </nav>
 
   <!-- Main Container -->
-  <main class="container" style="max-width: 650px;">
+  <main class="container" style="max-width: 680px;">
     <div class="page-header">
-      <h1>Send Simulated Money</h1>
-      <p>Initiate an ACID-compliant peer-to-peer transfer to another registered user.</p>
+      <div>
+        <h1>Send Simulated Money</h1>
+        <p>Initiate an ACID-compliant, deadlock-safe peer-to-peer transfer to another registered user.</p>
+      </div>
     </div>
 
     <!-- Payment Outcome Notification Box -->
     <div id="payment-outcome-box" style="display: none;" class="alert"></div>
 
-    <!-- Step 1: Receiver Verification -->
-    <div class="card">
-      <div class="card-title">1. Receiver Verification</div>
-      <p class="form-text" style="margin-bottom: 0.75rem;">
-        Look up a registered user by email. Identity is confirmed before initiating payment.
+    <!-- Step 1: Receiver Verification Card -->
+    <div class="card" style="border-radius: var(--radius-xl);">
+      <div class="card-title">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span style="display: inline-flex; width: 26px; height: 26px; background: rgba(99, 102, 241, 0.15); color: var(--brand-indigo); border-radius: 50%; font-size: 0.8rem; align-items: center; justify-content: center; font-weight: 800;">1</span>
+          <span>Receiver Verification</span>
+        </div>
+        <span class="badge badge-sent" style="font-size: 0.7rem;">Step 1 of 2</span>
+      </div>
+      
+      <p class="form-text" style="margin-bottom: 1rem;">
+        Look up a recipient by email. Identity is verified against the database before allowing money movement.
       </p>
 
       <div id="lookup-alert" style="display: none;" class="alert"></div>
 
       <div class="form-row">
         <div style="flex: 1;">
-          <input type="email" id="receiver-email" class="form-control" placeholder="Enter recipient's registered email" autocomplete="email">
+          <input type="email" id="receiver-email" class="form-control" placeholder="Enter recipient's registered email (e.g. bob@example.com)" autocomplete="email">
         </div>
-        <button type="button" id="lookup-btn" class="btn btn-secondary">
-          Verify Receiver
+        <button type="button" id="lookup-btn" class="btn btn-secondary" style="white-space: nowrap;">
+          <span>🔍</span> Verify Receiver
         </button>
       </div>
 
       <!-- Resolved Receiver Confirmation Box -->
-      <div id="resolved-receiver-card" style="display: none; margin-top: 1rem; padding: 0.85rem; background-color: var(--success-bg); border: 1px solid var(--success-border); border-radius: 4px;">
-        <div style="font-size: 0.8rem; font-weight: 700; color: var(--success-text); text-transform: uppercase;">
-          Confirmed Recipient
+      <div id="resolved-receiver-card" style="display: none; margin-top: 1.25rem; padding: 1.15rem; background: var(--success-surface); border: 1px solid var(--success-border); border-radius: var(--radius-lg); animation: fadeIn 0.25s ease;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.35rem;">
+          <div style="font-size: 0.75rem; font-weight: 800; color: var(--success-text); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.35rem;">
+            <span>✓</span> Confirmed Recipient
+          </div>
+          <span class="badge badge-success" style="font-size: 0.65rem;">Account Active</span>
         </div>
-        <div style="font-size: 1.1rem; font-weight: 600; color: var(--primary);" id="resolved-name">
+        <div style="font-size: 1.2rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.2rem;" id="resolved-name">
           Name
         </div>
-        <div style="font-size: 0.85rem; color: var(--text-muted);">
-          Email: <span id="resolved-email"></span> | User ID: <span id="resolved-id"></span>
+        <div style="font-size: 0.85rem; color: var(--text-secondary);">
+          Email: <strong id="resolved-email" style="color: var(--text-primary);"></strong> &bull; User ID: <code id="resolved-id" style="font-family: var(--font-mono); color: var(--brand-indigo);"></code>
         </div>
       </div>
     </div>
 
-    <!-- Step 2: Payment Parameters & Submit -->
-    <div class="card" id="payment-inputs-section" style="display: none;">
-      <div class="card-title">2. Transfer Details</div>
+    <!-- Step 2: Payment Parameters & Submit Card -->
+    <div class="card" id="payment-inputs-section" style="display: none; border-radius: var(--radius-xl); animation: fadeIn 0.3s ease;">
+      <div class="card-title">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span style="display: inline-flex; width: 26px; height: 26px; background: rgba(16, 185, 129, 0.15); color: #10b981; border-radius: 50%; font-size: 0.8rem; align-items: center; justify-content: center; font-weight: 800;">2</span>
+          <span>Transfer Details</span>
+        </div>
+        <span class="badge badge-success" style="font-size: 0.7rem;">Step 2 of 2</span>
+      </div>
 
       <form id="payment-form" novalidate>
         <div class="form-group">
           <label for="amount" class="form-label">Transfer Amount (₹)</label>
-          <input type="text" id="amount" class="form-control" placeholder="e.g. 500.00" required>
-          <p class="form-text">
-            Format: Positive decimal with up to 2 decimal places. Transfers &gt; ₹10,000 will be flagged by fraud rules.
+          <div style="position: relative;">
+            <input type="text" id="amount" class="form-control" placeholder="e.g. 500.00" required style="font-size: 1.15rem; font-weight: 700; padding-left: 2rem;">
+            <span style="position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--text-muted); font-size: 1.1rem;">₹</span>
+          </div>
+          
+          <!-- Quick Amount Chips -->
+          <div class="amount-chips">
+            <button type="button" class="amount-chip" onclick="document.getElementById('amount').value='100.00'">₹100</button>
+            <button type="button" class="amount-chip" onclick="document.getElementById('amount').value='500.00'">₹500</button>
+            <button type="button" class="amount-chip" onclick="document.getElementById('amount').value='1000.00'">₹1,000</button>
+            <button type="button" class="amount-chip" onclick="document.getElementById('amount').value='5000.00'">₹5,000</button>
+            <button type="button" class="amount-chip" onclick="document.getElementById('amount').value='15000.00'" title="Triggers Rule 3 high-value fraud quarantine">₹15,000 (Test Fraud 🚨)</button>
+          </div>
+
+          <p class="form-text" style="margin-top: 0.65rem;">
+            Format: Exact decimal. Transfers &gt; ₹10,000 will be quarantined by fraud detection rules without moving money.
           </p>
         </div>
 
-        <div class="form-group" style="background-color: #f7fafc; padding: 0.75rem; border-radius: 4px; border: 1px solid var(--border);">
-          <label class="form-label" style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.15rem;">
-            Generated Idempotency Key (Prevents Duplicate Charges)
-          </label>
-          <code id="idempotency-key-display" style="font-size: 0.8rem; color: #4a5568; word-break: break-all;"></code>
+        <!-- Idempotency Key Box -->
+        <div class="form-group" style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius-md); border: 1px dashed var(--border-light);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+            <label class="form-label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0;">
+              🔒 Client Idempotency Key (Deduplication Guard)
+            </label>
+            <span style="font-size: 0.7rem; color: #10b981; font-weight: 600;">Auto-generated</span>
+          </div>
+          <code id="idempotency-key-display" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--brand-indigo); word-break: break-all; display: block; background: #ffffff; padding: 0.4rem 0.65rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light);"></code>
+          <p class="form-text" style="font-size: 0.725rem; margin-top: 0.4rem;">
+            Ensures that network re-tries or double-clicks safely replay original outcomes instead of debiting money twice.
+          </p>
         </div>
 
-        <button type="submit" id="send-btn" class="btn btn-primary" style="width: 100%;">
-          Confirm & Send Transfer
+        <button type="submit" id="send-btn" class="btn btn-primary" style="width: 100%; padding: 0.95rem; font-size: 1rem;">
+          🚀 Confirm & Send Simulated Transfer
         </button>
       </form>
     </div>

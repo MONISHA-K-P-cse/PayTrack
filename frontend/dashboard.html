@@ -11,7 +11,9 @@
   <!-- Navigation -->
   <nav class="navbar">
     <a href="/dashboard.html" class="nav-brand">
-      Pay<span>Track</span>
+      <div class="nav-logo-icon">⚡</div>
+      <div>Pay<span>Track</span></div>
+      <span class="nav-badge">Console</span>
     </a>
     <ul class="nav-links">
       <li><a href="/dashboard.html" class="active">Dashboard</a></li>
@@ -19,20 +21,28 @@
       <li><a href="/transactions.html">Transactions</a></li>
     </ul>
     <div class="nav-user">
-      <span id="nav-user-info">Loading user...</span>
+      <div class="nav-user-pill">
+        <div class="nav-user-avatar">👤</div>
+        <span id="nav-user-info">Loading session...</span>
+      </div>
       <button id="nav-logout-btn" class="btn-logout">Logout</button>
     </div>
   </nav>
 
   <!-- Main Container -->
   <main class="container">
-    <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+    <div class="page-header">
       <div>
         <h1 id="welcome-user">Financial Dashboard</h1>
         <p>Real-time account balance, ledger audit totals, and recent activity.</p>
       </div>
-      <div>
-        <a href="/send_money.html" class="btn btn-primary">+ Send Simulated Money</a>
+      <div style="display: flex; gap: 0.75rem;">
+        <a href="/send_money.html" class="btn btn-primary">
+          <span>⚡</span> Send Simulated Money
+        </a>
+        <a href="/transactions.html" class="btn btn-secondary">
+          <span>📋</span> Full Audit Ledger
+        </a>
       </div>
     </div>
 
@@ -40,50 +50,94 @@
     <div id="dashboard-alert" style="display: none;" class="alert"></div>
 
     <!-- Loading State -->
-    <div id="summary-loading" style="text-align: center; padding: 2rem; color: var(--text-muted);">
-      Loading dashboard metrics...
+    <div id="summary-loading" style="text-align: center; padding: 3rem 1rem; color: var(--text-muted); background: var(--bg-surface); border-radius: var(--radius-lg); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);">
+      <div style="font-size: 2rem; margin-bottom: 0.5rem; animation: pulseLive 1.5s infinite;">⏳</div>
+      <div style="font-weight: 600;">Loading authoritative ledger metrics...</div>
+      <div style="font-size: 0.8rem; margin-top: 0.25rem;">Querying MySQL 8 InnoDB accounts and audit tables</div>
     </div>
 
     <!-- Content Container -->
     <div id="dashboard-content" style="display: none;">
       <!-- Metrics Grid -->
       <div class="metrics-grid">
+        <!-- Balance Card -->
         <div class="metric-card balance">
-          <div class="metric-label">Current Balance</div>
-          <div class="metric-value" id="metric-balance">₹0.00</div>
-          <div class="metric-sub">Authoritative ledger balance</div>
+          <div class="metric-card-top">
+            <div>
+              <div class="metric-label">Current Balance</div>
+              <div class="metric-value" id="metric-balance">₹0.00</div>
+            </div>
+            <div class="metric-icon-wrap">💳</div>
+          </div>
+          <div class="metric-sub">
+            <span class="live-indicator"></span>
+            <span>Authoritative ledger balance</span>
+          </div>
         </div>
 
+        <!-- Total Sent Card -->
         <div class="metric-card sent">
-          <div class="metric-label">Total Sent</div>
-          <div class="metric-value" id="metric-sent">₹0.00</div>
-          <div class="metric-sub">SUCCESS transfers only</div>
+          <div class="metric-card-top">
+            <div>
+              <div class="metric-label">Total Sent</div>
+              <div class="metric-value" id="metric-sent">₹0.00</div>
+            </div>
+            <div class="metric-icon-wrap">↗️</div>
+          </div>
+          <div class="metric-sub">
+            <span>●</span>
+            <span>SUCCESS transfers only</span>
+          </div>
         </div>
 
+        <!-- Total Received Card -->
         <div class="metric-card received">
-          <div class="metric-label">Total Received</div>
-          <div class="metric-value" id="metric-received">₹0.00</div>
-          <div class="metric-sub">SUCCESS transfers only</div>
+          <div class="metric-card-top">
+            <div>
+              <div class="metric-label">Total Received</div>
+              <div class="metric-value" id="metric-received">₹0.00</div>
+            </div>
+            <div class="metric-icon-wrap">↙️</div>
+          </div>
+          <div class="metric-sub">
+            <span>●</span>
+            <span>SUCCESS transfers only</span>
+          </div>
         </div>
 
+        <!-- Completed Count Card -->
         <div class="metric-card count">
-          <div class="metric-label">Completed Transfers</div>
-          <div class="metric-value" id="metric-count">0</div>
-          <div class="metric-sub">All successful operations</div>
+          <div class="metric-card-top">
+            <div>
+              <div class="metric-label">Completed Transfers</div>
+              <div class="metric-value" id="metric-count">0</div>
+            </div>
+            <div class="metric-icon-wrap">⚡</div>
+          </div>
+          <div class="metric-sub">
+            <span>●</span>
+            <span>All successful operations</span>
+          </div>
         </div>
       </div>
 
       <!-- Recent Transactions Card -->
       <div class="card">
         <div class="card-title">
-          <span>Latest 5 Transactions</span>
-          <a href="/transactions.html" style="font-size: 0.85rem; color: var(--accent); text-decoration: none; font-weight: 500;">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span>Latest 5 Transactions</span>
+            <span class="badge badge-sent" style="font-size: 0.7rem;">Live Feed</span>
+          </div>
+          <a href="/transactions.html" style="font-size: 0.85rem; color: var(--brand-indigo); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 0.25rem;">
             View Full History &rarr;
           </a>
         </div>
 
-        <div id="no-tx-message" style="display: none; padding: 1.5rem; text-align: center; color: var(--text-muted);">
-          No transactions recorded yet. <a href="/send_money.html">Send your first payment!</a>
+        <div id="no-tx-message" style="display: none; padding: 2.5rem; text-align: center; color: var(--text-muted); background: var(--bg-subtle); border-radius: var(--radius-md);">
+          <div style="font-size: 2rem; margin-bottom: 0.5rem;">📭</div>
+          <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">No transactions recorded yet</div>
+          <div style="font-size: 0.85rem; margin-bottom: 1rem;">Send your first simulated transfer to see instant balance updates and audit trail.</div>
+          <a href="/send_money.html" class="btn btn-primary btn-sm">Send First Payment</a>
         </div>
 
         <div class="table-responsive">

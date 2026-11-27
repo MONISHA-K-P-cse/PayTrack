@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PayTrack — Transaction History</title>
+  <title>PayTrack — Transaction History & Audit Ledger</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -11,7 +11,9 @@
   <!-- Navigation -->
   <nav class="navbar">
     <a href="/dashboard.html" class="nav-brand">
-      Pay<span>Track</span>
+      <div class="nav-logo-icon">⚡</div>
+      <div>Pay<span>Track</span></div>
+      <span class="nav-badge">Audit Ledger</span>
     </a>
     <ul class="nav-links">
       <li><a href="/dashboard.html">Dashboard</a></li>
@@ -19,7 +21,10 @@
       <li><a href="/transactions.html" class="active">Transactions</a></li>
     </ul>
     <div class="nav-user">
-      <span id="nav-user-info">Loading user...</span>
+      <div class="nav-user-pill">
+        <div class="nav-user-avatar">👤</div>
+        <span id="nav-user-info">Loading session...</span>
+      </div>
       <button id="nav-logout-btn" class="btn-logout">Logout</button>
     </div>
   </nav>
@@ -27,29 +32,42 @@
   <!-- Main Container -->
   <main class="container">
     <div class="page-header">
-      <h1>Transaction History</h1>
-      <p>Audit trail of all transfers, incoming receipts, and security reviews.</p>
+      <div>
+        <h1>Transaction History</h1>
+        <p>Immutable audit trail of all peer transfers, incoming receipts, and fraud quarantines.</p>
+      </div>
+      <div>
+        <a href="/send_money.html" class="btn btn-primary btn-sm">
+          <span>⚡</span> New Transfer
+        </a>
+      </div>
     </div>
 
-    <!-- History Tabs -->
+    <!-- History Tabs (Segmented Control) -->
     <div class="tabs">
       <button class="tab-btn active" data-view="all">All Transactions</button>
-      <button class="tab-btn" data-view="sent">Sent Attempts</button>
+      <button class="tab-btn" data-view="sent">Sent Attempts (All)</button>
       <button class="tab-btn" data-view="received">Received (SUCCESS Only)</button>
     </div>
 
     <!-- Loading Indicator -->
-    <div id="tx-loading" style="display: none; padding: 2rem; text-align: center; color: var(--text-muted);">
-      Loading transaction records...
+    <div id="tx-loading" style="display: none; padding: 3rem; text-align: center; color: var(--text-muted); background: #ffffff; border-radius: var(--radius-lg); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);">
+      <div style="font-size: 2rem; margin-bottom: 0.5rem; animation: pulseLive 1.5s infinite;">⏳</div>
+      <div style="font-weight: 600;">Loading transaction records...</div>
     </div>
 
     <!-- Empty State -->
     <div id="empty-state" style="display: none;" class="card">
-      <p style="text-align: center; color: var(--text-muted); padding: 1.5rem;">No transactions recorded.</p>
+      <div style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
+        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📭</div>
+        <div style="font-weight: 700; color: var(--text-primary); font-size: 1.1rem; margin-bottom: 0.25rem;">No transactions recorded</div>
+        <div style="font-size: 0.85rem; margin-bottom: 1.25rem;">No transfer history matches your current filter criteria.</div>
+        <a href="/send_money.html" class="btn btn-primary btn-sm">Initiate Transfer</a>
+      </div>
     </div>
 
     <!-- Table Card -->
-    <div class="card" id="history-table" style="display: none; padding: 0;">
+    <div class="card" id="history-table" style="display: none; padding: 0; border-radius: var(--radius-lg); overflow: hidden;">
       <div class="table-responsive">
         <table class="table">
           <thead>
@@ -70,8 +88,8 @@
       </div>
 
       <!-- Pagination Footer -->
-      <div class="pagination" style="padding: 1rem 1.25rem; border-top: 1px solid var(--border);">
-        <div id="page-info">Page 1 of 1</div>
+      <div class="pagination" style="padding: 1rem 1.5rem; border-top: 1px solid var(--border-light); background: #f8fafc; border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg);">
+        <div id="page-info" style="font-weight: 600; color: var(--text-secondary); font-size: 0.85rem;">Page 1 of 1</div>
         <div class="pagination-buttons">
           <button id="prev-page-btn" class="btn btn-secondary btn-sm" disabled>&larr; Previous</button>
           <button id="next-page-btn" class="btn btn-secondary btn-sm" disabled>Next &rarr;</button>
@@ -79,16 +97,19 @@
       </div>
     </div>
 
-    <!-- Transaction Detail Drawer / Card -->
-    <div id="transaction-detail-box" class="card detail-box" style="display: none;">
+    <!-- Transaction Detail Drawer / Digital Receipt Card -->
+    <div id="transaction-detail-box" class="card detail-box" style="display: none; border-radius: var(--radius-xl); animation: fadeIn 0.25s ease;">
       <div class="card-title">
-        <span>Transaction Audit Record <span id="d-tx-id" style="color: var(--accent);"></span></span>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span>🧾 Digital Audit Record</span>
+          <span id="d-tx-id" style="color: var(--brand-indigo); font-family: var(--font-mono); font-size: 0.95rem;"></span>
+        </div>
         <button type="button" class="btn btn-secondary btn-sm" onclick="closeDetailBox()">Close</button>
       </div>
 
       <div id="detail-error" style="display: none;" class="alert alert-danger"></div>
 
-      <div>
+      <div style="background: #ffffff; border-radius: var(--radius-md); border: 1px solid var(--border-light); padding: 0.5rem 1rem;">
         <div class="detail-row">
           <span class="detail-label">Status</span>
           <span class="detail-val" id="d-status"></span>
@@ -99,7 +120,7 @@
         </div>
         <div class="detail-row">
           <span class="detail-label">Transfer Amount</span>
-          <span class="detail-val" id="d-amount" style="font-weight: 700;"></span>
+          <span class="detail-val" id="d-amount" style="font-weight: 800; color: var(--text-primary); font-size: 1.05rem;"></span>
         </div>
         <div class="detail-row">
           <span class="detail-label">Sender</span>
@@ -111,15 +132,15 @@
         </div>
         <div class="detail-row">
           <span class="detail-label">Idempotency Key</span>
-          <span class="detail-val" id="d-key" style="font-family: monospace; font-size: 0.8rem;"></span>
+          <span class="detail-val" id="d-key" style="font-family: var(--font-mono); font-size: 0.775rem; color: var(--brand-indigo);"></span>
         </div>
         <div class="detail-row">
           <span class="detail-label">Recorded At (UTC)</span>
           <span class="detail-val" id="d-date"></span>
         </div>
-        <div class="detail-row" id="d-fraud-row" style="display: none; background-color: var(--flagged-bg);">
-          <span class="detail-label" style="color: var(--flagged-text);">Fraud Flag Reason</span>
-          <span class="detail-val" id="d-fraud-reason" style="color: var(--flagged-text); font-weight: 600;"></span>
+        <div class="detail-row" id="d-fraud-row" style="display: none; background-color: var(--warning-surface); border-radius: var(--radius-sm); padding: 0.65rem 0.75rem;">
+          <span class="detail-label" style="color: var(--warning-text); font-weight: 700;">🚨 Fraud Quarantine Trigger</span>
+          <span class="detail-val" id="d-fraud-reason" style="color: var(--warning-text); font-weight: 700;"></span>
         </div>
       </div>
     </div>
