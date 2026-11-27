@@ -3,21 +3,214 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PayTrack — Financial Transaction Processing System</title>
+  <title>PayTrack — Simple and Secure Payment Processing</title>
+  <meta name="description" content="PayTrack — Simple and Secure Simulated Payment Processing application with initial demo balance of ₹10,000. Built with Python, Flask and MySQL.">
   <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
+  <style>
+    /* Minimal Landing Page Styles */
+    .landing-body {
+      background-color: #f8fafc;
+      background-image: none;
+    }
 
-  <!-- Glassmorphic Navbar -->
-  <nav class="navbar">
+    .landing-nav {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1rem 2rem;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .landing-nav .nav-brand {
+      color: #0f172a;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .landing-nav .nav-brand span {
+      color: #0076ce;
+      background: none;
+      -webkit-text-fill-color: initial;
+    }
+
+    .landing-nav .nav-links a {
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .landing-nav .nav-links a:hover {
+      color: #0f172a;
+      background-color: #f1f5f9;
+    }
+
+    /* Hero Section */
+    .hero-container {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 5.5rem 1.5rem 4rem;
+    }
+
+    .hero-title-minimal {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-subtitle-minimal {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #1e293b;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-description-minimal {
+      font-size: 1.1rem;
+      color: #64748b;
+      max-width: 540px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-minimal-primary {
+      background-color: #0076ce;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0.75rem 1.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background-color 0.15s ease;
+      box-shadow: none;
+      border: 1px solid transparent;
+    }
+
+    .btn-minimal-primary:hover {
+      background-color: #005ea6;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn-minimal-secondary {
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      padding: 0.75rem 1.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      border: 1px solid #cbd5e1;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      box-shadow: none;
+    }
+
+    .btn-minimal-secondary:hover {
+      background-color: #f8fafc;
+      border-color: #94a3b8;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* Three Feature Cards Section */
+    .features-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.5rem 5.5rem;
+    }
+
+    .features-three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .feature-card-minimal {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1.75rem 1.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feature-card-minimal:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05);
+    }
+
+    .feature-card-minimal h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.45rem;
+    }
+
+    .feature-card-minimal p {
+      font-size: 0.9rem;
+      color: #64748b;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Minimal Footer */
+    .footer-minimal {
+      margin-top: auto;
+      background-color: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 768px) {
+      .landing-nav {
+        padding: 0.85rem 1rem;
+      }
+      .hero-container {
+        padding: 4rem 1rem 3rem;
+      }
+      .hero-title-minimal {
+        font-size: 2.5rem;
+      }
+      .hero-subtitle-minimal {
+        font-size: 1.2rem;
+      }
+      .features-three-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .features-container {
+        padding-bottom: 4rem;
+      }
+    }
+  </style>
+</head>
+<body class="landing-body">
+
+  <!-- 1. Navigation bar -->
+  <nav class="navbar landing-nav">
     <a href="/index.html" class="nav-brand">
-      <div class="nav-logo-icon">⚡</div>
-      <div>Pay<span>Track</span></div>
-      <span class="nav-badge">ACID Transaction Handling</span>
+      Pay<span>Track</span>
     </a>
     <ul class="nav-links" id="guest-nav">
       <li><a href="/login.html">Sign In</a></li>
-      <li><a href="/register.html" class="btn btn-primary btn-sm">Create Account</a></li>
+      <li><a href="/register.html" class="btn-minimal-primary" style="padding: 0.45rem 1rem; font-size: 0.85rem;">Create Account</a></li>
     </ul>
     <ul class="nav-links" id="auth-nav" style="display: none;">
       <li><a href="/dashboard.html">Dashboard</a></li>
@@ -27,122 +220,54 @@
     </ul>
   </nav>
 
-  <!-- Hero Container -->
-  <main class="container">
-    <div class="hero-card">
-      <div class="hero-pill-badge">
-        <span class="live-indicator"></span>
-        Financial Transaction Processing System • Dell Technologies SE Portfolio
-      </div>
-      
-      <h1 class="hero-title">
-        <span class="hero-title-gradient">Simulated Payment Processing</span><br/>
-        & Transaction Ledger System
-      </h1>
-      
-      <p class="hero-subtitle">
-        PayTrack is a simulated financial transaction processing system demonstrating ACID transaction handling with commit and rollback, 
-        pessimistic row locking (<code>SELECT ... FOR UPDATE</code>), ascending lock ordering to mitigate deadlocks, 
-        UUID idempotency protection against duplicate requests, and rule-based fraud detection.
+  <!-- 2. Main hero section -->
+  <main>
+    <section class="hero-container">
+      <h1 class="hero-title-minimal">PayTrack</h1>
+      <h2 class="hero-subtitle-minimal">Simple and Secure Payment Processing</h2>
+      <p class="hero-description-minimal">
+        A simulated payment application built with Python, Flask and MySQL.
       </p>
-
-      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-        <a href="/register.html" class="btn btn-primary" style="font-size: 1rem; padding: 0.85rem 1.75rem;">
-          🚀 Open Demo Account (₹10,000.00 Balance)
-        </a>
-        <a href="/login.html" class="btn btn-secondary" style="font-size: 1rem; padding: 0.85rem 1.75rem;">
-          🔑 Sign In
-        </a>
+      <div class="hero-buttons">
+        <a href="/register.html" class="btn-minimal-primary">Create Account</a>
+        <a href="/login.html" class="btn-minimal-secondary">Sign In</a>
       </div>
+    </section>
 
-      <!-- Live Architecture Status Ticker -->
-      <div class="status-ticker">
-        <div class="status-ticker-item">
-          <span class="live-indicator"></span>
-          <span>87 Verified Automated Tests Passing</span>
-        </div>
-        <div class="status-ticker-item">
-          <span style="color: #6366f1;">●</span>
-          <span>MySQL 8 InnoDB Transactions</span>
-        </div>
-        <div class="status-ticker-item">
-          <span style="color: #06b6d4;">●</span>
-          <span>Concurrency Protection</span>
-        </div>
-        <div class="status-ticker-item">
-          <span style="color: #10b981;">●</span>
-          <span>JWT Authentication & Hashed Passwords</span>
-        </div>
-      </div>
-
-      <!-- Feature Grid -->
-      <div class="feature-grid">
-        <div class="feature-box">
-          <div class="feature-icon-badge" style="color: #10b981;">💳</div>
-          <h3>Demo Balance</h3>
-          <p>
-            Users receive an initial demo balance of ₹10,000. 
-            All accounting uses exact base-10 <code>DECIMAL(12,2)</code> arithmetic to prevent floating-point rounding errors.
-          </p>
-        </div>
-
-        <div class="feature-box">
-          <div class="feature-icon-badge" style="color: #4f46e5;">🔒</div>
-          <h3>Pessimistic Row Locking</h3>
-          <p>
-            Account rows are locked using <code>SELECT FOR UPDATE</code> during payment processing. 
-            User IDs are sorted in ascending order to mitigate circular deadlocks.
-          </p>
-        </div>
-
-        <div class="feature-box">
-          <div class="feature-icon-badge" style="color: #0ea5e9;">🛡️</div>
-          <h3>Idempotency Protection</h3>
-          <p>
-            Idempotency keys prevent duplicate payment processing upon network retries or repeated form submissions, 
-            replaying original stored outcomes safely without moving funds a second time.
-          </p>
-        </div>
-
-        <div class="feature-box">
-          <div class="feature-icon-badge" style="color: #f59e0b;">🚨</div>
-          <h3>Fraud Detection</h3>
-          <p>
-            High-value (exceeding ₹10,000) and rapid-frequency transactions are flagged based on configured rules 
-            and recorded in audit tables without altering account balances.
-          </p>
-        </div>
-
-        <div class="feature-box">
-          <div class="feature-icon-badge" style="color: #06b6d4;">⚙️</div>
-          <h3>Transaction Management</h3>
-          <p>
-            Payments use MySQL transactions with commit and rollback. 
-            If any step in the payment flow fails, the entire transaction is rolled back to preserve ledger consistency.
-          </p>
-        </div>
-
-        <div class="feature-box">
-          <div class="feature-icon-badge" style="color: #8b5cf6;">🔑</div>
+    <!-- 3. Three feature cards ONLY -->
+    <section class="features-container">
+      <div class="features-three-grid">
+        <div class="feature-card-minimal">
           <h3>Secure Authentication</h3>
-          <p>
-            JWT-based authentication with expiration enforcement and password hashing using SHA-256 with unique per-user salts.
-          </p>
+          <p>JWT-based authentication and password hashing.</p>
+        </div>
+
+        <div class="feature-card-minimal">
+          <h3>Reliable Transactions</h3>
+          <p>MySQL transactions with commit and rollback.</p>
+        </div>
+
+        <div class="feature-card-minimal">
+          <h3>Payment Protection</h3>
+          <p>Row locking, idempotency and rule-based fraud detection.</p>
         </div>
       </div>
-    </div>
+    </section>
   </main>
 
-  <footer class="footer">
-    <strong>PayTrack Software Engineering Intern Project</strong> — Engineered by Monisha K P for Dell Technologies Technical Interview Demonstration.
+  <!-- 4. Footer -->
+  <footer class="footer-minimal">
+    PayTrack | Built with Python, Flask and MySQL.
   </footer>
 
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
   <script>
     if (Auth.isAuthenticated()) {
-      document.getElementById("guest-nav").style.display = "none";
-      document.getElementById("auth-nav").style.display = "flex";
+      const guestNav = document.getElementById("guest-nav");
+      const authNav = document.getElementById("auth-nav");
+      if (guestNav) guestNav.style.display = "none";
+      if (authNav) authNav.style.display = "flex";
       Auth.requireAuth();
     }
   </script>
