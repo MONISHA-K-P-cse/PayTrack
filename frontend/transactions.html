@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayTrack — Transaction History</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="/dashboard.html" class="nav-brand">
+      Pay<span>Track</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/dashboard.html">Dashboard</a></li>
+      <li><a href="/send_money.html">Send Money</a></li>
+      <li><a href="/transactions.html" class="active">Transactions</a></li>
+    </ul>
+    <div class="nav-user">
+      <span id="nav-user-info">Loading user...</span>
+      <button id="nav-logout-btn" class="btn-logout">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container">
+    <div class="page-header">
+      <h1>Transaction History</h1>
+      <p>Audit trail of all transfers, incoming receipts, and security reviews.</p>
+    </div>
+
+    <!-- History Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-view="all">All Transactions</button>
+      <button class="tab-btn" data-view="sent">Sent Attempts</button>
+      <button class="tab-btn" data-view="received">Received (SUCCESS Only)</button>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="tx-loading" style="display: none; padding: 2rem; text-align: center; color: var(--text-muted);">
+      Loading transaction records...
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" style="display: none;" class="card">
+      <p style="text-align: center; color: var(--text-muted); padding: 1.5rem;">No transactions recorded.</p>
+    </div>
+
+    <!-- Table Card -->
+    <div class="card" id="history-table" style="display: none; padding: 0;">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Tx ID</th>
+              <th>Type</th>
+              <th>Counterparty</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Date (UTC)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tx-table-body">
+            <!-- Populated via transactions.js using textContent -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination Footer -->
+      <div class="pagination" style="padding: 1rem 1.25rem; border-top: 1px solid var(--border);">
+        <div id="page-info">Page 1 of 1</div>
+        <div class="pagination-buttons">
+          <button id="prev-page-btn" class="btn btn-secondary btn-sm" disabled>&larr; Previous</button>
+          <button id="next-page-btn" class="btn btn-secondary btn-sm" disabled>Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transaction Detail Drawer / Card -->
+    <div id="transaction-detail-box" class="card detail-box" style="display: none;">
+      <div class="card-title">
+        <span>Transaction Audit Record <span id="d-tx-id" style="color: var(--accent);"></span></span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeDetailBox()">Close</button>
+      </div>
+
+      <div id="detail-error" style="display: none;" class="alert alert-danger"></div>
+
+      <div>
+        <div class="detail-row">
+          <span class="detail-label">Status</span>
+          <span class="detail-val" id="d-status"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Direction</span>
+          <span class="detail-val" id="d-direction"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Transfer Amount</span>
+          <span class="detail-val" id="d-amount" style="font-weight: 700;"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Sender</span>
+          <span class="detail-val" id="d-sender"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Receiver</span>
+          <span class="detail-val" id="d-receiver"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Idempotency Key</span>
+          <span class="detail-val" id="d-key" style="font-family: monospace; font-size: 0.8rem;"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Recorded At (UTC)</span>
+          <span class="detail-val" id="d-date"></span>
+        </div>
+        <div class="detail-row" id="d-fraud-row" style="display: none; background-color: var(--flagged-bg);">
+          <span class="detail-label" style="color: var(--flagged-text);">Fraud Flag Reason</span>
+          <span class="detail-val" id="d-fraud-reason" style="color: var(--flagged-text); font-weight: 600;"></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    PayTrack Portfolio Project — Built for Dell Technologies Software Engineering Interview Demonstration.
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/transactions.js"></script>
+</body>
+</html>

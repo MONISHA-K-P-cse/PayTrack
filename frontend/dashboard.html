@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayTrack — Financial Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="/dashboard.html" class="nav-brand">
+      Pay<span>Track</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="/send_money.html">Send Money</a></li>
+      <li><a href="/transactions.html">Transactions</a></li>
+    </ul>
+    <div class="nav-user">
+      <span id="nav-user-info">Loading user...</span>
+      <button id="nav-logout-btn" class="btn-logout">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container">
+    <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 id="welcome-user">Financial Dashboard</h1>
+        <p>Real-time account balance, ledger audit totals, and recent activity.</p>
+      </div>
+      <div>
+        <a href="/send_money.html" class="btn btn-primary">+ Send Simulated Money</a>
+      </div>
+    </div>
+
+    <!-- Alert Box -->
+    <div id="dashboard-alert" style="display: none;" class="alert"></div>
+
+    <!-- Loading State -->
+    <div id="summary-loading" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+      Loading dashboard metrics...
+    </div>
+
+    <!-- Content Container -->
+    <div id="dashboard-content" style="display: none;">
+      <!-- Metrics Grid -->
+      <div class="metrics-grid">
+        <div class="metric-card balance">
+          <div class="metric-label">Current Balance</div>
+          <div class="metric-value" id="metric-balance">₹0.00</div>
+          <div class="metric-sub">Authoritative ledger balance</div>
+        </div>
+
+        <div class="metric-card sent">
+          <div class="metric-label">Total Sent</div>
+          <div class="metric-value" id="metric-sent">₹0.00</div>
+          <div class="metric-sub">SUCCESS transfers only</div>
+        </div>
+
+        <div class="metric-card received">
+          <div class="metric-label">Total Received</div>
+          <div class="metric-value" id="metric-received">₹0.00</div>
+          <div class="metric-sub">SUCCESS transfers only</div>
+        </div>
+
+        <div class="metric-card count">
+          <div class="metric-label">Completed Transfers</div>
+          <div class="metric-value" id="metric-count">0</div>
+          <div class="metric-sub">All successful operations</div>
+        </div>
+      </div>
+
+      <!-- Recent Transactions Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>Latest 5 Transactions</span>
+          <a href="/transactions.html" style="font-size: 0.85rem; color: var(--accent); text-decoration: none; font-weight: 500;">
+            View Full History &rarr;
+          </a>
+        </div>
+
+        <div id="no-tx-message" style="display: none; padding: 1.5rem; text-align: center; color: var(--text-muted);">
+          No transactions recorded yet. <a href="/send_money.html">Send your first payment!</a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table" id="latest-tx-table">
+            <thead>
+              <tr>
+                <th>Tx ID</th>
+                <th>Type</th>
+                <th>Counterparty</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Timestamp (UTC)</th>
+              </tr>
+            </thead>
+            <tbody id="latest-tx-body">
+              <!-- Populated via dashboard.js using textContent -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    PayTrack Portfolio Project — Built for Dell Technologies Software Engineering Interview Demonstration.
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

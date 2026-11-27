@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayTrack — Register Account</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="/index.html" class="nav-brand">
+      Pay<span>Track</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Auth Wrapper -->
+  <div class="auth-wrapper">
+    <div class="card">
+      <div class="auth-header">
+        <h1>Create Account</h1>
+        <p class="form-text">Includes a demo wallet initialized with ₹10,000.00</p>
+      </div>
+
+      <!-- Alert Container -->
+      <div id="alert-box" style="display: none;" class="alert"></div>
+
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label for="full_name" class="form-label">Full Name</label>
+          <input type="text" id="full_name" class="form-control" placeholder="e.g. Alice Sharma" required autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="e.g. alice@example.com" required autocomplete="email">
+          <p class="form-text">Must be a valid, unique email address.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="Minimum 8 characters" required autocomplete="new-password">
+        </div>
+
+        <div class="form-group">
+          <label for="confirm_password" class="form-label">Confirm Password</label>
+          <input type="password" id="confirm_password" class="form-control" placeholder="Re-enter password" required autocomplete="new-password">
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%;">
+          Register & Initialize Wallet
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already registered? <a href="/login.html">Log in here</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    PayTrack Portfolio Project — Built for Dell Technologies Software Engineering Interview Demonstration.
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    // Redirect if already logged in
+    Auth.requireGuest();
+
+    const form = document.getElementById("register-form");
+    const alertBox = document.getElementById("alert-box");
+    const submitBtn = document.getElementById("submit-btn");
+
+    function showAlert(message, type) {
+      alertBox.textContent = message; // Safe textContent to prevent XSS
+      alertBox.className = `alert alert-${type}`;
+      alertBox.style.display = "block";
+    }
+
+    function clearAlert() {
+      alertBox.style.display = "none";
+      alertBox.textContent = "";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAlert();
+
+      const fullName = document.getElementById("full_name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirm_password").value;
+
+      // Basic client-side validation
+      if (!fullName || !email || !password || !confirmPassword) {
+        showAlert("All fields are required.", "danger");
+        return;
+      }
+
+      if (password.length < 8) {
+        showAlert("Password must be at least 8 characters.", "danger");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showAlert("Passwords do not match.", "danger");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Creating Account...";
+
+      try {
+        const res = await API.post("/api/auth/register", {
+          full_name: fullName,
+          email: email,
+          password: password
+        });
+
+        if (!res.success) {
+          showAlert(res.error || "Registration failed.", "danger");
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Register & Initialize Wallet";
+          return;
+        }
+
+        showAlert("Registration successful! Your demo account has been credited with ₹10,000.00. Redirecting to login...", "success");
+        setTimeout(() => {
+          window.location.href = "/login.html";
+        }, 1500);
+
+      } catch (err) {
+        showAlert("An unexpected error occurred. Please try again.", "danger");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Register & Initialize Wallet";
+      }
+    });
+  </script>
+</body>
+</html>

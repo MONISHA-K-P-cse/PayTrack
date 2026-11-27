@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayTrack — Account Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="/index.html" class="nav-brand">
+      Pay<span>Track</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/register.html">Register</a></li>
+    </ul>
+  </nav>
+
+  <!-- Auth Wrapper -->
+  <div class="auth-wrapper">
+    <div class="card">
+      <div class="auth-header">
+        <h1>Sign In</h1>
+        <p class="form-text">Access your demo account and ledger</p>
+      </div>
+
+      <!-- Alert Container -->
+      <div id="alert-box" style="display: none;" class="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="e.g. alice@example.com" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="Enter password" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%;">
+          Sign In
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="/register.html">Create one here</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    PayTrack Portfolio Project — Built for Dell Technologies Software Engineering Interview Demonstration.
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    // Redirect if already logged in
+    Auth.requireGuest();
+
+    const form = document.getElementById("login-form");
+    const alertBox = document.getElementById("alert-box");
+    const submitBtn = document.getElementById("submit-btn");
+
+    function showAlert(message, type) {
+      alertBox.textContent = message; // Safe textContent to prevent XSS
+      alertBox.className = `alert alert-${type}`;
+      alertBox.style.display = "block";
+    }
+
+    function clearAlert() {
+      alertBox.style.display = "none";
+      alertBox.textContent = "";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAlert();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!email || !password) {
+        showAlert("Email and password are required.", "danger");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Authenticating...";
+
+      try {
+        const res = await API.post("/api/auth/login", {
+          email: email,
+          password: password
+        });
+
+        if (!res.success) {
+          showAlert(res.error || "Invalid credentials.", "danger");
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Sign In";
+          return;
+        }
+
+        // Store JWT token in sessionStorage
+        API.setToken(res.data.token);
+
+        showAlert("Login successful! Redirecting to dashboard...", "success");
+        setTimeout(() => {
+          window.location.href = "/dashboard.html";
+        }, 800);
+
+      } catch (err) {
+        showAlert("An unexpected error occurred. Please try again.", "danger");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign In";
+      }
+    });
+  </script>
+</body>
+</html>

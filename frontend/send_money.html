@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayTrack — Send Simulated Money</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="/dashboard.html" class="nav-brand">
+      Pay<span>Track</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/dashboard.html">Dashboard</a></li>
+      <li><a href="/send_money.html" class="active">Send Money</a></li>
+      <li><a href="/transactions.html">Transactions</a></li>
+    </ul>
+    <div class="nav-user">
+      <span id="nav-user-info">Loading user...</span>
+      <button id="nav-logout-btn" class="btn-logout">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container" style="max-width: 650px;">
+    <div class="page-header">
+      <h1>Send Simulated Money</h1>
+      <p>Initiate an ACID-compliant peer-to-peer transfer to another registered user.</p>
+    </div>
+
+    <!-- Payment Outcome Notification Box -->
+    <div id="payment-outcome-box" style="display: none;" class="alert"></div>
+
+    <!-- Step 1: Receiver Verification -->
+    <div class="card">
+      <div class="card-title">1. Receiver Verification</div>
+      <p class="form-text" style="margin-bottom: 0.75rem;">
+        Look up a registered user by email. Identity is confirmed before initiating payment.
+      </p>
+
+      <div id="lookup-alert" style="display: none;" class="alert"></div>
+
+      <div class="form-row">
+        <div style="flex: 1;">
+          <input type="email" id="receiver-email" class="form-control" placeholder="Enter recipient's registered email" autocomplete="email">
+        </div>
+        <button type="button" id="lookup-btn" class="btn btn-secondary">
+          Verify Receiver
+        </button>
+      </div>
+
+      <!-- Resolved Receiver Confirmation Box -->
+      <div id="resolved-receiver-card" style="display: none; margin-top: 1rem; padding: 0.85rem; background-color: var(--success-bg); border: 1px solid var(--success-border); border-radius: 4px;">
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--success-text); text-transform: uppercase;">
+          Confirmed Recipient
+        </div>
+        <div style="font-size: 1.1rem; font-weight: 600; color: var(--primary);" id="resolved-name">
+          Name
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-muted);">
+          Email: <span id="resolved-email"></span> | User ID: <span id="resolved-id"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Payment Parameters & Submit -->
+    <div class="card" id="payment-inputs-section" style="display: none;">
+      <div class="card-title">2. Transfer Details</div>
+
+      <form id="payment-form" novalidate>
+        <div class="form-group">
+          <label for="amount" class="form-label">Transfer Amount (₹)</label>
+          <input type="text" id="amount" class="form-control" placeholder="e.g. 500.00" required>
+          <p class="form-text">
+            Format: Positive decimal with up to 2 decimal places. Transfers &gt; ₹10,000 will be flagged by fraud rules.
+          </p>
+        </div>
+
+        <div class="form-group" style="background-color: #f7fafc; padding: 0.75rem; border-radius: 4px; border: 1px solid var(--border);">
+          <label class="form-label" style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.15rem;">
+            Generated Idempotency Key (Prevents Duplicate Charges)
+          </label>
+          <code id="idempotency-key-display" style="font-size: 0.8rem; color: #4a5568; word-break: break-all;"></code>
+        </div>
+
+        <button type="submit" id="send-btn" class="btn btn-primary" style="width: 100%;">
+          Confirm & Send Transfer
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    PayTrack Portfolio Project — Built for Dell Technologies Software Engineering Interview Demonstration.
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/send_money.js"></script>
+</body>
+</html>

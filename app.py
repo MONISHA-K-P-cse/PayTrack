@@ -39,6 +39,26 @@ def create_app(config_class=Config):
     def serve_index():
         return send_from_directory(app.static_folder, "index.html")
 
+    @app.route("/register", methods=["GET"])
+    def serve_register():
+        return send_from_directory(app.static_folder, "register.html")
+
+    @app.route("/login", methods=["GET"])
+    def serve_login():
+        return send_from_directory(app.static_folder, "login.html")
+
+    @app.route("/dashboard", methods=["GET"])
+    def serve_dashboard():
+        return send_from_directory(app.static_folder, "dashboard.html")
+
+    @app.route("/send_money", methods=["GET"])
+    def serve_send_money():
+        return send_from_directory(app.static_folder, "send_money.html")
+
+    @app.route("/transactions", methods=["GET"])
+    def serve_transactions():
+        return send_from_directory(app.static_folder, "transactions.html")
+
     # 5. Centralized JSON error handlers (avoid HTML error pages for API clients)
     @app.errorhandler(400)
     def bad_request(e):
