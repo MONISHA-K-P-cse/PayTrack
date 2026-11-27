@@ -4,130 +4,421 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PayTrack — Simple and Secure Payment Processing</title>
-  <meta name="description" content="PayTrack — Simple and Secure Simulated Payment Processing application with initial demo balance of ₹10,000. Built with Python, Flask and MySQL.">
+  <meta name="description" content="PayTrack — Simulated Payment Processing with demo balance of ₹10,000. Built with Python, Flask and MySQL.">
   <link rel="stylesheet" href="/css/style.css">
   <style>
-    /* Minimal Landing Page Styles */
-    .landing-body {
-      background-color: #f8fafc;
-      background-image: none;
+    /* Premium Fintech SaaS Landing Page Styles */
+    :root {
+      --saas-navy: #0f172a;
+      --saas-blue: #0284c7;
+      --saas-blue-hover: #0369a1;
+      --saas-royal: #2563eb;
+      --saas-slate: #475569;
+      --saas-light-slate: #64748b;
+      --saas-bg: #f8fafc;
+      --saas-border: #e2e8f0;
     }
 
-    .landing-nav {
-      background-color: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 1rem 2rem;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-
-    .landing-nav .nav-brand {
-      color: #0f172a;
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
-    .landing-nav .nav-brand span {
-      color: #0076ce;
-      background: none;
-      -webkit-text-fill-color: initial;
-    }
-
-    .landing-nav .nav-links a {
-      color: #475569;
-      font-weight: 600;
-    }
-
-    .landing-nav .nav-links a:hover {
-      color: #0f172a;
-      background-color: #f1f5f9;
-    }
-
-    /* Hero Section */
-    .hero-container {
-      max-width: 820px;
-      margin: 0 auto;
-      text-align: center;
-      padding: 5.5rem 1.5rem 4rem;
-    }
-
-    .hero-title-minimal {
-      font-size: 3.5rem;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: -0.04em;
-      line-height: 1.1;
-      margin-bottom: 0.85rem;
-    }
-
-    .hero-subtitle-minimal {
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: #1e293b;
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
-    }
-
-    .hero-description-minimal {
-      font-size: 1.1rem;
-      color: #64748b;
-      max-width: 540px;
-      margin: 0 auto 2.5rem;
+    body.saas-landing {
+      background-color: var(--saas-bg);
+      background-image: 
+        radial-gradient(circle at 85% 15%, rgba(2, 132, 199, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(37, 99, 235, 0.05) 0%, transparent 45%);
+      background-attachment: fixed;
+      font-family: var(--font-sans);
+      color: var(--saas-navy);
       line-height: 1.6;
     }
 
-    .hero-buttons {
+    /* Top Navbar */
+    .saas-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--saas-border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 0.9rem 2rem;
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .saas-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--saas-navy);
+      text-decoration: none;
+      letter-spacing: -0.03em;
+    }
+
+    .saas-nav-logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
       justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+    }
+
+    .saas-nav-brand span {
+      color: var(--saas-blue);
+    }
+
+    .saas-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      list-style: none;
+    }
+
+    .saas-btn-text {
+      color: var(--saas-slate);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .saas-btn-text:hover {
+      color: var(--saas-navy);
+      background: #f1f5f9;
+    }
+
+    .saas-btn-primary {
+      background-color: var(--saas-blue);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid transparent;
+    }
+
+    .saas-btn-primary:hover {
+      background-color: var(--saas-blue-hover);
+      color: #ffffff;
+    }
+
+    .saas-btn-secondary {
+      background-color: #ffffff;
+      color: var(--saas-navy);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 6px;
+      border: 1px solid var(--saas-border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .saas-btn-secondary:hover {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+      color: var(--saas-navy);
+    }
+
+    /* Main Hero (Two Column Layout) */
+    .hero-wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 4rem;
+    }
+
+    .hero-two-column {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    /* Left Column */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.85rem;
+      background: rgba(2, 132, 199, 0.08);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--saas-blue);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--saas-blue);
+    }
+
+    .hero-h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--saas-navy);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-h1 .highlight-blue {
+      color: var(--saas-blue);
+    }
+
+    .hero-p {
+      font-size: 1.1rem;
+      color: var(--saas-slate);
+      line-height: 1.6;
+      margin-bottom: 2.25rem;
+      max-width: 520px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
       gap: 1rem;
       flex-wrap: wrap;
     }
 
-    .btn-minimal-primary {
-      background-color: #0076ce;
-      color: #ffffff;
-      font-weight: 600;
-      padding: 0.75rem 1.75rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: background-color 0.15s ease;
-      box-shadow: none;
-      border: 1px solid transparent;
+    .hero-cta-primary {
+      padding: 0.85rem 1.85rem;
+      font-size: 1rem;
+      border-radius: 8px;
     }
 
-    .btn-minimal-primary:hover {
-      background-color: #005ea6;
-      box-shadow: none;
-      transform: none;
+    .hero-cta-secondary {
+      padding: 0.85rem 1.85rem;
+      font-size: 1rem;
+      border-radius: 8px;
     }
 
-    .btn-minimal-secondary {
-      background-color: #ffffff;
-      color: #0f172a;
-      font-weight: 600;
-      padding: 0.75rem 1.75rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.95rem;
+    /* Right Column: Dashboard Preview Illustration */
+    .preview-window {
+      background: #ffffff;
+      border: 1px solid var(--saas-border);
+      border-radius: 16px;
+      box-shadow: 
+        0 20px 40px -15px rgba(15, 23, 42, 0.1),
+        0 0 0 1px rgba(15, 23, 42, 0.04);
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .preview-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--saas-border);
+      margin-bottom: 1.25rem;
+    }
+
+    .preview-dots {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .preview-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .preview-dot.d-red { background: #f87171; }
+    .preview-dot.d-yellow { background: #fbbf24; }
+    .preview-dot.d-green { background: #34d399; }
+
+    .preview-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.55rem;
+      background: #f1f5f9;
+      color: var(--saas-slate);
+      border-radius: 4px;
       border: 1px solid #cbd5e1;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-      box-shadow: none;
     }
 
-    .btn-minimal-secondary:hover {
-      background-color: #f8fafc;
-      border-color: #94a3b8;
-      box-shadow: none;
-      transform: none;
+    /* Balance Card in Preview */
+    .preview-balance-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
     }
 
-    /* Three Feature Cards Section */
-    .features-container {
-      max-width: 1040px;
+    .preview-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .preview-balance-label {
+      font-size: 0.725rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+    }
+
+    .preview-pill-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.15);
+      padding: 0.15rem 0.45rem;
+      border-radius: 9999px;
+    }
+
+    .preview-balance-value {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .preview-balance-sub {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 0.4rem;
+    }
+
+    /* Mini Activity Stats */
+    .preview-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .preview-stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--saas-border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .preview-stat-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--saas-light-slate);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .preview-stat-num {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--saas-navy);
+      margin-top: 0.15rem;
+    }
+
+    /* Recent Transactions Preview List */
+    .preview-tx-section {
+      background: #ffffff;
+      border: 1px solid var(--saas-border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .preview-tx-title {
+      font-size: 0.775rem;
+      font-weight: 700;
+      color: var(--saas-slate);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .preview-tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.825rem;
+    }
+
+    .preview-tx-item:last-child {
+      border-bottom: none;
+    }
+
+    .preview-tx-party {
+      font-weight: 600;
+      color: var(--saas-navy);
+    }
+
+    .preview-tx-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .preview-tx-amount {
+      font-weight: 700;
+      color: var(--saas-navy);
+    }
+
+    .preview-tx-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #065f46;
+      background: #ecfdf5;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    /* Features Section */
+    .features-section-wrap {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 1.5rem 5.5rem;
+      padding: 3rem 1.5rem 5.5rem;
+    }
+
+    .features-header-wrap {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .features-header-wrap h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--saas-navy);
+      letter-spacing: -0.03em;
     }
 
     .features-three-grid {
@@ -136,119 +427,235 @@
       gap: 1.5rem;
     }
 
-    .feature-card-minimal {
+    .feature-card-item {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
+      border: 1px solid var(--saas-border);
+      border-radius: 12px;
       padding: 1.75rem 1.5rem;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       display: flex;
       flex-direction: column;
     }
 
-    .feature-card-minimal:hover {
+    .feature-card-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px -5px rgba(15, 23, 42, 0.07);
       border-color: #cbd5e1;
-      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05);
     }
 
-    .feature-card-minimal h3 {
-      font-size: 1.05rem;
+    .feature-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .feature-icon-box.icon-auth {
+      background: #eff6ff;
+      color: #0284c7;
+    }
+
+    .feature-icon-box.icon-tx {
+      background: #f0fdf4;
+      color: #16a34a;
+    }
+
+    .feature-icon-box.icon-protect {
+      background: #faf5ff;
+      color: #9333ea;
+    }
+
+    .feature-card-item h3 {
+      font-size: 1.1rem;
       font-weight: 700;
-      color: #0f172a;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.45rem;
+      color: var(--saas-navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
     }
 
-    .feature-card-minimal p {
-      font-size: 0.9rem;
-      color: #64748b;
-      line-height: 1.5;
+    .feature-card-item p {
+      font-size: 0.925rem;
+      color: var(--saas-slate);
+      line-height: 1.55;
       margin: 0;
     }
 
-    /* Minimal Footer */
-    .footer-minimal {
+    /* Minimal Clean Footer */
+    .saas-footer {
       margin-top: auto;
-      background-color: #ffffff;
-      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+      border-top: 1px solid var(--saas-border);
       text-align: center;
       padding: 2rem 1.5rem;
       font-size: 0.85rem;
-      color: #64748b;
+      color: var(--saas-light-slate);
     }
 
-    @media (max-width: 768px) {
-      .landing-nav {
-        padding: 0.85rem 1rem;
+    /* Responsive Adjustments */
+    @media (max-width: 960px) {
+      .hero-two-column {
+        grid-template-columns: 1fr;
+        gap: 3rem;
       }
-      .hero-container {
-        padding: 4rem 1rem 3rem;
-      }
-      .hero-title-minimal {
-        font-size: 2.5rem;
-      }
-      .hero-subtitle-minimal {
-        font-size: 1.2rem;
+      .hero-h1 {
+        font-size: 2.35rem;
       }
       .features-three-grid {
         grid-template-columns: 1fr;
-        gap: 1rem;
-      }
-      .features-container {
-        padding-bottom: 4rem;
+        gap: 1.25rem;
       }
     }
   </style>
 </head>
-<body class="landing-body">
+<body class="saas-landing">
 
   <!-- 1. Navigation bar -->
-  <nav class="navbar landing-nav">
-    <a href="/index.html" class="nav-brand">
-      Pay<span>Track</span>
+  <nav class="saas-nav">
+    <a href="/index.html" class="saas-nav-brand">
+      <div class="saas-nav-logo-mark">⚡</div>
+      <div>Pay<span>Track</span></div>
     </a>
-    <ul class="nav-links" id="guest-nav">
-      <li><a href="/login.html">Sign In</a></li>
-      <li><a href="/register.html" class="btn-minimal-primary" style="padding: 0.45rem 1rem; font-size: 0.85rem;">Create Account</a></li>
+    <ul class="saas-nav-actions" id="guest-nav">
+      <li><a href="/login.html" class="saas-btn-text">Sign In</a></li>
+      <li><a href="/register.html" class="saas-btn-primary">Create Account</a></li>
     </ul>
-    <ul class="nav-links" id="auth-nav" style="display: none;">
-      <li><a href="/dashboard.html">Dashboard</a></li>
-      <li><a href="/send_money.html">Send Money</a></li>
-      <li><a href="/transactions.html">Transactions</a></li>
+    <ul class="saas-nav-actions" id="auth-nav" style="display: none;">
+      <li><a href="/dashboard.html" class="saas-btn-text">Dashboard</a></li>
+      <li><a href="/send_money.html" class="saas-btn-text">Send Money</a></li>
+      <li><a href="/transactions.html" class="saas-btn-text">Transactions</a></li>
       <li><button id="nav-logout-btn" class="btn-logout">Logout</button></li>
     </ul>
   </nav>
 
-  <!-- 2. Main hero section -->
+  <!-- 2. Main Hero Section (Two-Column Layout) -->
   <main>
-    <section class="hero-container">
-      <h1 class="hero-title-minimal">PayTrack</h1>
-      <h2 class="hero-subtitle-minimal">Simple and Secure Payment Processing</h2>
-      <p class="hero-description-minimal">
-        A simulated payment application built with Python, Flask and MySQL.
-      </p>
-      <div class="hero-buttons">
-        <a href="/register.html" class="btn-minimal-primary">Create Account</a>
-        <a href="/login.html" class="btn-minimal-secondary">Sign In</a>
+    <section class="hero-wrapper">
+      <div class="hero-two-column">
+        
+        <!-- Left Side: Hero Messaging & CTAs -->
+        <div class="hero-left-content">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            SMARTER PAYMENT MANAGEMENT
+          </div>
+          
+          <h1 class="hero-h1">
+            Payments made simple.<br>
+            <span class="highlight-blue">Transactions made secure.</span>
+          </h1>
+          
+          <p class="hero-p">
+            Manage simulated payments, track transactions and monitor your account through a secure payment processing application.
+          </p>
+          
+          <div class="hero-cta-group">
+            <a href="/register.html" class="saas-btn-primary hero-cta-primary">Create Account</a>
+            <a href="/login.html" class="saas-btn-secondary hero-cta-secondary">Sign In</a>
+          </div>
+        </div>
+
+        <!-- Right Side: PayTrack Dashboard Preview Illustration -->
+        <div class="hero-right-preview">
+          <div class="preview-window">
+            <div class="preview-top-bar">
+              <div class="preview-dots">
+                <span class="preview-dot d-red"></span>
+                <span class="preview-dot d-yellow"></span>
+                <span class="preview-dot d-green"></span>
+              </div>
+              <span class="preview-badge">Demo Preview</span>
+            </div>
+
+            <!-- Balance Card Preview -->
+            <div class="preview-balance-card">
+              <div class="preview-card-header">
+                <span class="preview-balance-label">Account Balance (Demo)</span>
+                <span class="preview-pill-active">● Active</span>
+              </div>
+              <div class="preview-balance-value">₹10,000.00</div>
+              <div class="preview-balance-sub">Simulated starter balance &bull; Base-10 Decimal precision</div>
+            </div>
+
+            <!-- Mini Stats Row -->
+            <div class="preview-stats-row">
+              <div class="preview-stat-box">
+                <div class="preview-stat-label">Total Transfers</div>
+                <div class="preview-stat-num">12 Completed</div>
+              </div>
+              <div class="preview-stat-box">
+                <div class="preview-stat-label">Transaction Status</div>
+                <div class="preview-stat-num" style="color: #16a34a;">Verified OK</div>
+              </div>
+            </div>
+
+            <!-- Recent Transactions Preview -->
+            <div class="preview-tx-section">
+              <div class="preview-tx-title">
+                <span>Recent Activity</span>
+                <span style="font-size: 0.675rem; color: #94a3b8;">Simulated Records</span>
+              </div>
+
+              <div class="preview-tx-item">
+                <div class="preview-tx-party">Transfer to Bob</div>
+                <div class="preview-tx-right">
+                  <span class="preview-tx-amount">₹500.00</span>
+                  <span class="preview-tx-badge">SUCCESS</span>
+                </div>
+              </div>
+
+              <div class="preview-tx-item">
+                <div class="preview-tx-party">Received from Alice</div>
+                <div class="preview-tx-right">
+                  <span class="preview-tx-amount" style="color: #16a34a;">+₹1,200.00</span>
+                  <span class="preview-tx-badge">SUCCESS</span>
+                </div>
+              </div>
+
+              <div class="preview-tx-item">
+                <div class="preview-tx-party">Payment to Store</div>
+                <div class="preview-tx-right">
+                  <span class="preview-tx-amount">₹350.00</span>
+                  <span class="preview-tx-badge">SUCCESS</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- 3. Three feature cards ONLY -->
-    <section class="features-container">
+    <!-- 3. Features Section (Exactly Three Cards) -->
+    <section class="features-section-wrap">
+      <div class="features-header-wrap">
+        <h2>Built for reliable transactions</h2>
+      </div>
+
       <div class="features-three-grid">
-        <div class="feature-card-minimal">
+        <!-- Feature 1 -->
+        <div class="feature-card-item">
+          <div class="feature-icon-box icon-auth">🔑</div>
           <h3>Secure Authentication</h3>
           <p>JWT-based authentication and password hashing.</p>
         </div>
 
-        <div class="feature-card-minimal">
-          <h3>Reliable Transactions</h3>
+        <!-- Feature 2 -->
+        <div class="feature-card-item">
+          <div class="feature-icon-box icon-tx">⚙️</div>
+          <h3>Reliable Payment Processing</h3>
           <p>MySQL transactions with commit and rollback.</p>
         </div>
 
-        <div class="feature-card-minimal">
-          <h3>Payment Protection</h3>
+        <!-- Feature 3 -->
+        <div class="feature-card-item">
+          <div class="feature-icon-box icon-protect">🛡️</div>
+          <h3>Transaction Protection</h3>
           <p>Row locking, idempotency and rule-based fraud detection.</p>
         </div>
       </div>
@@ -256,7 +663,7 @@
   </main>
 
   <!-- 4. Footer -->
-  <footer class="footer-minimal">
+  <footer class="saas-footer">
     PayTrack | Built with Python, Flask and MySQL.
   </footer>
 
