@@ -9,6 +9,7 @@ from database.connection import init_db
 from routes.auth import auth_bp
 from routes.users import users_bp
 from routes.payments import payments_bp
+from routes.transactions import transactions_bp
 
 
 def create_app(config_class=Config):
@@ -23,6 +24,7 @@ def create_app(config_class=Config):
     app.register_blueprint(auth_bp)
     app.register_blueprint(users_bp)
     app.register_blueprint(payments_bp)
+    app.register_blueprint(transactions_bp)
 
     # 3. Health check endpoint
     @app.route("/api/health", methods=["GET"])
