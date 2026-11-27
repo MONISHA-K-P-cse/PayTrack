@@ -50,16 +50,19 @@ class TransactionRepository:
         return cursor.lastrowid
 
     @staticmethod
-    def find_by_sender_and_idempotency_key(cursor, sender_user_id: int, idempotency_key: str) -> dict | None:
+    def find_by_sender_and_idempotency_key(
+        cursor, sender_user_id: int, idempotency_key: str, for_update: bool = False
+    ) -> dict | None:
         """
         Finds a transaction by sender and client-supplied idempotency key.
         Used to prevent duplicate processing on retries.
+        Supports optional locking read (FOR UPDATE) for concurrency safety.
         """
-        sql = """
+        sql = f"""
             SELECT transaction_id, sender_user_id, receiver_user_id, amount, status, idempotency_key, created_at
             FROM transactions
             WHERE sender_user_id = %s AND idempotency_key = %s
-            LIMIT 1;
+            LIMIT 1{" FOR UPDATE" if for_update else ""};
         """
         cursor.execute(sql, (sender_user_id, idempotency_key))
         row = cursor.fetchone()
