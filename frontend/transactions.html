@@ -13,7 +13,7 @@
     <a href="/dashboard.html" class="nav-brand">
       <div class="nav-logo-icon">⚡</div>
       <div>Pay<span>Track</span></div>
-      <span class="nav-badge">Audit Ledger</span>
+      <span class="nav-badge">Transaction Records</span>
     </a>
     <ul class="nav-links">
       <li><a href="/dashboard.html">Dashboard</a></li>
@@ -34,7 +34,7 @@
     <div class="page-header">
       <div>
         <h1>Transaction History</h1>
-        <p>Immutable audit trail of all peer transfers, incoming receipts, and fraud quarantines.</p>
+        <p>Record of all transfers, receipts, and flagged transactions.</p>
       </div>
       <div>
         <a href="/send_money.html" class="btn btn-primary btn-sm">
@@ -97,11 +97,11 @@
       </div>
     </div>
 
-    <!-- Transaction Detail Drawer / Digital Receipt Card -->
+    <!-- Transaction Detail Drawer / Card -->
     <div id="transaction-detail-box" class="card detail-box" style="display: none; border-radius: var(--radius-xl); animation: fadeIn 0.25s ease;">
       <div class="card-title">
         <div style="display: flex; align-items: center; gap: 0.5rem;">
-          <span>🧾 Digital Audit Record</span>
+          <span>Transaction Details</span>
           <span id="d-tx-id" style="color: var(--brand-indigo); font-family: var(--font-mono); font-size: 0.95rem;"></span>
         </div>
         <button type="button" class="btn btn-secondary btn-sm" onclick="closeDetailBox()">Close</button>
@@ -139,7 +139,7 @@
           <span class="detail-val" id="d-date"></span>
         </div>
         <div class="detail-row" id="d-fraud-row" style="display: none; background-color: var(--warning-surface); border-radius: var(--radius-sm); padding: 0.65rem 0.75rem;">
-          <span class="detail-label" style="color: var(--warning-text); font-weight: 700;">🚨 Fraud Quarantine Trigger</span>
+          <span class="detail-label" style="color: var(--warning-text); font-weight: 700;">Fraud Rule Flagged</span>
           <span class="detail-val" id="d-fraud-reason" style="color: var(--warning-text); font-weight: 700;"></span>
         </div>
       </div>
@@ -147,7 +147,7 @@
   </main>
 
   <footer class="footer">
-    PayTrack Portfolio Project — Built for Dell Technologies Software Engineering Interview Demonstration.
+    PayTrack Software Engineering Intern Project — Built for Dell Technologies Technical Interview Demonstration.
   </footer>
 
   <script src="/js/api.js"></script>

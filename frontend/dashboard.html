@@ -13,7 +13,7 @@
     <a href="/dashboard.html" class="nav-brand">
       <div class="nav-logo-icon">⚡</div>
       <div>Pay<span>Track</span></div>
-      <span class="nav-badge">Console</span>
+      <span class="nav-badge">Dashboard</span>
     </a>
     <ul class="nav-links">
       <li><a href="/dashboard.html" class="active">Dashboard</a></li>
@@ -52,7 +52,7 @@
     <!-- Loading State -->
     <div id="summary-loading" style="text-align: center; padding: 3rem 1rem; color: var(--text-muted); background: var(--bg-surface); border-radius: var(--radius-lg); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);">
       <div style="font-size: 2rem; margin-bottom: 0.5rem; animation: pulseLive 1.5s infinite;">⏳</div>
-      <div style="font-weight: 600;">Loading authoritative ledger metrics...</div>
+      <div style="font-weight: 600;">Loading dashboard metrics...</div>
       <div style="font-size: 0.8rem; margin-top: 0.25rem;">Querying MySQL 8 InnoDB accounts and audit tables</div>
     </div>
 
@@ -71,7 +71,7 @@
           </div>
           <div class="metric-sub">
             <span class="live-indicator"></span>
-            <span>Authoritative ledger balance</span>
+            <span>Verified ledger balance</span>
           </div>
         </div>
 
@@ -116,7 +116,7 @@
           </div>
           <div class="metric-sub">
             <span>●</span>
-            <span>All successful operations</span>
+            <span>Completed transfers</span>
           </div>
         </div>
       </div>
@@ -126,7 +126,7 @@
         <div class="card-title">
           <div style="display: flex; align-items: center; gap: 0.5rem;">
             <span>Latest 5 Transactions</span>
-            <span class="badge badge-sent" style="font-size: 0.7rem;">Live Feed</span>
+            <span class="badge badge-sent" style="font-size: 0.7rem;">Recent Activity</span>
           </div>
           <a href="/transactions.html" style="font-size: 0.85rem; color: var(--brand-indigo); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 0.25rem;">
             View Full History &rarr;
@@ -162,7 +162,7 @@
   </main>
 
   <footer class="footer">
-    PayTrack Portfolio Project — Built for Dell Technologies Software Engineering Interview Demonstration.
+    PayTrack Software Engineering Intern Project — Built for Dell Technologies Technical Interview Demonstration.
   </footer>
 
   <script src="/js/api.js"></script>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PayTrack — High-Concurrency Financial Ledger & Payment Engine</title>
+  <title>PayTrack — Financial Transaction Processing System</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
     <a href="/index.html" class="nav-brand">
       <div class="nav-logo-icon">⚡</div>
       <div>Pay<span>Track</span></div>
-      <span class="nav-badge">ACID Verified</span>
+      <span class="nav-badge">ACID Transaction Handling</span>
     </a>
     <ul class="nav-links" id="guest-nav">
       <li><a href="/login.html">Sign In</a></li>
@@ -32,18 +32,18 @@
     <div class="hero-card">
       <div class="hero-pill-badge">
         <span class="live-indicator"></span>
-        Enterprise Concurrent Ledger • Dell Technologies SE Portfolio
+        Financial Transaction Processing System • Dell Technologies SE Portfolio
       </div>
       
       <h1 class="hero-title">
         <span class="hero-title-gradient">Simulated Payment Processing</span><br/>
-        & High-Concurrency Financial Ledger
+        & Transaction Ledger System
       </h1>
       
       <p class="hero-subtitle">
-        PayTrack is an enterprise-grade payment engine demonstrating strict ACID transaction guarantees, 
-        pessimistic row locking (<code>SELECT ... FOR UPDATE</code>), mathematical deadlock elimination via ascending lock ordering, 
-        UUID idempotency deduplication, and a real-time behavioral fraud engine.
+        PayTrack is a simulated financial transaction processing system demonstrating ACID transaction handling with commit and rollback, 
+        pessimistic row locking (<code>SELECT ... FOR UPDATE</code>), ascending lock ordering to mitigate deadlocks, 
+        UUID idempotency protection against duplicate requests, and rule-based fraud detection.
       </p>
 
       <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
@@ -59,19 +59,19 @@
       <div class="status-ticker">
         <div class="status-ticker-item">
           <span class="live-indicator"></span>
-          <span>87/87 Automated Tests Passing</span>
+          <span>87 Verified Automated Tests Passing</span>
         </div>
         <div class="status-ticker-item">
           <span style="color: #6366f1;">●</span>
-          <span>MySQL 8 InnoDB Pessimistic Locking</span>
+          <span>MySQL 8 InnoDB Transactions</span>
         </div>
         <div class="status-ticker-item">
           <span style="color: #06b6d4;">●</span>
-          <span>Zero Race Conditions</span>
+          <span>Concurrency Protection</span>
         </div>
         <div class="status-ticker-item">
           <span style="color: #10b981;">●</span>
-          <span>JWT HS256 Token Auth</span>
+          <span>JWT Authentication & Hashed Passwords</span>
         </div>
       </div>
 
@@ -79,9 +79,9 @@
       <div class="feature-grid">
         <div class="feature-box">
           <div class="feature-icon-badge" style="color: #10b981;">💳</div>
-          <h3>₹10,000 Demo Balance</h3>
+          <h3>Demo Balance</h3>
           <p>
-            Every registered user is atomically seeded with an initial demo credit of ₹10,000.00. 
+            Users receive an initial demo balance of ₹10,000. 
             All accounting uses exact base-10 <code>DECIMAL(12,2)</code> arithmetic to prevent floating-point rounding errors.
           </p>
         </div>
@@ -90,8 +90,8 @@
           <div class="feature-icon-badge" style="color: #4f46e5;">🔒</div>
           <h3>Pessimistic Row Locking</h3>
           <p>
-            Transfers acquire exclusive row locks in sorted ascending ID order via <code>SELECT ... FOR UPDATE</code>, 
-            eliminating AB-BA circular deadlocks and preventing overspending race conditions.
+            Account rows are locked using <code>SELECT FOR UPDATE</code> during payment processing. 
+            User IDs are sorted in ascending order to mitigate circular deadlocks.
           </p>
         </div>
 
@@ -99,17 +99,34 @@
           <div class="feature-icon-badge" style="color: #0ea5e9;">🛡️</div>
           <h3>Idempotency Protection</h3>
           <p>
-            Client-supplied UUID keys prevent double-spending on duplicate submits or network re-tries, 
-            replaying original stored outcomes safely without second balance deductions.
+            Idempotency keys prevent duplicate payment processing upon network retries or repeated form submissions, 
+            replaying original stored outcomes safely without moving funds a second time.
           </p>
         </div>
 
         <div class="feature-box">
           <div class="feature-icon-badge" style="color: #f59e0b;">🚨</div>
-          <h3>Real-Time Fraud Rules</h3>
+          <h3>Fraud Detection</h3>
           <p>
-            High-value transfers exceeding ₹10,000 and rapid-frequency bursts (&gt;5 in 5 mins) are 
-            automatically flagged and quarantined into audit tables without moving funds.
+            High-value (exceeding ₹10,000) and rapid-frequency transactions are flagged based on configured rules 
+            and recorded in audit tables without altering account balances.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon-badge" style="color: #06b6d4;">⚙️</div>
+          <h3>Transaction Management</h3>
+          <p>
+            Payments use MySQL transactions with commit and rollback. 
+            If any step in the payment flow fails, the entire transaction is rolled back to preserve ledger consistency.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon-badge" style="color: #8b5cf6;">🔑</div>
+          <h3>Secure Authentication</h3>
+          <p>
+            JWT-based authentication with expiration enforcement and password hashing using SHA-256 with unique per-user salts.
           </p>
         </div>
       </div>
@@ -117,7 +134,7 @@
   </main>
 
   <footer class="footer">
-    <strong>PayTrack Enterprise Portfolio</strong> — Engineered by Monisha K P for Dell Technologies Software Engineering Interview Demonstration.
+    <strong>PayTrack Software Engineering Intern Project</strong> — Engineered by Monisha K P for Dell Technologies Technical Interview Demonstration.
   </footer>
 
   <script src="/js/api.js"></script>

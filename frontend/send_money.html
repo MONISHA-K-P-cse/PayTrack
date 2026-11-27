@@ -13,7 +13,7 @@
     <a href="/dashboard.html" class="nav-brand">
       <div class="nav-logo-icon">⚡</div>
       <div>Pay<span>Track</span></div>
-      <span class="nav-badge">P2P Rail</span>
+      <span class="nav-badge">Peer Transfers</span>
     </a>
     <ul class="nav-links">
       <li><a href="/dashboard.html">Dashboard</a></li>
@@ -34,7 +34,7 @@
     <div class="page-header">
       <div>
         <h1>Send Simulated Money</h1>
-        <p>Initiate an ACID-compliant, deadlock-safe peer-to-peer transfer to another registered user.</p>
+        <p>Transfer funds between registered accounts using MySQL transactions and pessimistic row locking.</p>
       </div>
     </div>
 
@@ -52,7 +52,7 @@
       </div>
       
       <p class="form-text" style="margin-bottom: 1rem;">
-        Look up a recipient by email. Identity is verified against the database before allowing money movement.
+        Look up a recipient by email before initiating payment.
       </p>
 
       <div id="lookup-alert" style="display: none;" class="alert"></div>
@@ -107,11 +107,11 @@
             <button type="button" class="amount-chip" onclick="document.getElementById('amount').value='500.00'">₹500</button>
             <button type="button" class="amount-chip" onclick="document.getElementById('amount').value='1000.00'">₹1,000</button>
             <button type="button" class="amount-chip" onclick="document.getElementById('amount').value='5000.00'">₹5,000</button>
-            <button type="button" class="amount-chip" onclick="document.getElementById('amount').value='15000.00'" title="Triggers Rule 3 high-value fraud quarantine">₹15,000 (Test Fraud 🚨)</button>
+            <button type="button" class="amount-chip" onclick="document.getElementById('amount').value='15000.00'" title="Triggers Rule 3 high-value fraud rule">₹15,000 (Test Fraud 🚨)</button>
           </div>
 
           <p class="form-text" style="margin-top: 0.65rem;">
-            Format: Exact decimal. Transfers &gt; ₹10,000 will be quarantined by fraud detection rules without moving money.
+            Format: Positive decimal with up to 2 decimal places. Transactions exceeding ₹10,000 or exceeding frequency thresholds are flagged based on configured rules without transferring funds.
           </p>
         </div>
 
@@ -119,13 +119,13 @@
         <div class="form-group" style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius-md); border: 1px dashed var(--border-light);">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
             <label class="form-label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0;">
-              🔒 Client Idempotency Key (Deduplication Guard)
+              🔒 Idempotency Key (Deduplication Guard)
             </label>
             <span style="font-size: 0.7rem; color: #10b981; font-weight: 600;">Auto-generated</span>
           </div>
           <code id="idempotency-key-display" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--brand-indigo); word-break: break-all; display: block; background: #ffffff; padding: 0.4rem 0.65rem; border-radius: var(--radius-sm); border: 1px solid var(--border-light);"></code>
           <p class="form-text" style="font-size: 0.725rem; margin-top: 0.4rem;">
-            Ensures that network re-tries or double-clicks safely replay original outcomes instead of debiting money twice.
+            Idempotency keys prevent duplicate payment processing if a request is retried or resubmitted.
           </p>
         </div>
 
@@ -137,7 +137,7 @@
   </main>
 
   <footer class="footer">
-    PayTrack Portfolio Project — Built for Dell Technologies Software Engineering Interview Demonstration.
+    PayTrack Software Engineering Intern Project — Built for Dell Technologies Technical Interview Demonstration.
   </footer>
 
   <script src="/js/api.js"></script>
