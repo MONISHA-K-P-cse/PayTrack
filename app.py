@@ -72,9 +72,13 @@ def create_app(config_class=Config):
     def method_not_allowed(e):
         return jsonify({"success": False, "error": "Method not allowed"}), 405
 
-    @app.errorhandler(500)
-    def internal_error(e):
-        return jsonify({"success": False, "error": "Internal server error"}), 500
+    @app.errorhandler(Exception)
+    def handle_exception(e):
+        err_msg = str(e)
+        if hasattr(e, "description") and e.description:
+            err_msg = e.description
+        status_code = getattr(e, "code", 500)
+        return jsonify({"success": False, "error": err_msg}), status_code
 
     return app
 

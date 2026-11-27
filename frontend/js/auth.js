@@ -40,10 +40,49 @@ const Auth = {
   },
 
   /**
-   * Clears token and redirects to login page.
+   * Alias for requireGuest() to guarantee compatibility across views.
+   */
+  redirectIfLoggedIn() {
+    this.requireGuest();
+  },
+
+  /**
+   * Sets the authentication token.
+   * @param {string} token
+   */
+  setToken(token) {
+    API.setToken(token);
+  },
+
+  /**
+   * Stores current user object in session storage.
+   * @param {object} user
+   */
+  setUser(user) {
+    if (user) {
+      sessionStorage.setItem("paytrack_user", JSON.stringify(user));
+    }
+  },
+
+  /**
+   * Retrieves stored user object.
+   * @returns {object|null}
+   */
+  getUser() {
+    try {
+      const data = sessionStorage.getItem("paytrack_user");
+      return data ? JSON.parse(data) : null;
+    } catch {
+      return null;
+    }
+  },
+
+  /**
+   * Clears token and user info, then redirects to login page.
    */
   logout() {
     API.clearToken();
+    sessionStorage.removeItem("paytrack_user");
     window.location.href = "/login.html";
   },
 

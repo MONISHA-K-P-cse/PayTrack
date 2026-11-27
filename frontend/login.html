@@ -67,10 +67,12 @@
     PayTrack Software Engineering Intern Project — Built for Dell Technologies Technical Interview Demonstration.
   </footer>
 
-  <script src="/js/api.js"></script>
-  <script src="/js/auth.js"></script>
+  <script src="/js/api.js?v=2"></script>
+  <script src="/js/auth.js?v=2"></script>
   <script>
-    Auth.redirectIfLoggedIn();
+    if (typeof API !== "undefined" && API.getToken()) {
+      window.location.href = "/dashboard.html";
+    }
 
     const form = document.getElementById("login-form");
     const alertBox = document.getElementById("alert-box");
@@ -96,18 +98,25 @@
 
       try {
         const res = await API.post("/api/auth/login", { email, password });
-        if (res.success && res.token) {
-          Auth.setToken(res.token);
-          Auth.setUser(res.user);
-          alertBox.textContent = "Authentication successful. Redirecting...";
-          alertBox.classList.add("alert-success");
+        const token = (res.data && (res.data.access_token || res.data.token)) || res.token || (res.data && res.data.data && res.data.data.access_token);
+        const user = (res.data && res.data.user) || res.user;
+
+        if (res.success && token) {
+          API.setToken(token);
+          Auth.setToken(token);
+          if (user) {
+            Auth.setUser(user);
+          }
+          alertBox.textContent = "Authentication successful. Redirecting to dashboard...";
+          alertBox.className = "alert alert-success";
           alertBox.style.display = "block";
           setTimeout(() => {
             window.location.href = "/dashboard.html";
-          }, 400);
+          }, 350);
         } else {
-          alertBox.textContent = res.error || "Authentication failed.";
-          alertBox.classList.add("alert-danger");
+          const errMsg = res.error || (res.data && res.data.error) || "Invalid email or password.";
+          alertBox.textContent = errMsg;
+          alertBox.className = "alert alert-danger";
           alertBox.style.display = "block";
           submitBtn.disabled = false;
           submitBtn.textContent = "Sign In";

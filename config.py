@@ -8,7 +8,7 @@ from decimal import Decimal
 from dotenv import load_dotenv
 
 # Load variables from .env file
-load_dotenv()
+load_dotenv(override=True)
 
 
 class Config:

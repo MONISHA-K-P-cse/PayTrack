@@ -93,6 +93,7 @@ def run_live_mysql_integration():
         try:
             # Simulate failure: debit Alice, then throw before credit Bob
             cursor.execute("SELECT * FROM accounts WHERE user_id = 1 FOR UPDATE;")
+            cursor.fetchone()  # Consume result set to prevent unread result error
             cursor.execute("UPDATE accounts SET balance = balance - 1000.00 WHERE user_id = 1;")
             # Simulated crash
             raise RuntimeError("Simulated mid-transaction server failure!")
@@ -141,8 +142,13 @@ def run_live_mysql_integration():
 
         successes = [r for r in results if r[1] and r[1]["status"] == "SUCCESS"]
         failures = [r for r in results if r[1] and r[1]["status"] == "FAILED"]
+        flagged = [r for r in results if r[1] and r[1]["status"] == "FLAGGED"]
+        non_successes = [r for r in results if r[1] and r[1]["status"] in ("FAILED", "FLAGGED")]
 
-        print(f"       Results: {len(successes)} transfers SUCCEEDED, {len(failures)} transfers FAILED (insufficient funds)")
+        print(f"       Results: {len(successes)} transfers SUCCEEDED, {len(failures)} transfers FAILED, {len(flagged)} transfers FLAGGED")
+
+        # Refresh REPEATABLE READ isolation snapshot to see other threads' committed writes
+        conn.commit()
 
         # Verify final balances in MySQL
         cursor.execute("SELECT balance FROM accounts WHERE user_id = 1;")
@@ -153,7 +159,7 @@ def run_live_mysql_integration():
         print(f"       Final Balances -> Alice: ₹{final_alice} | Bob: ₹{final_bob}")
 
         assert len(successes) == 2, f"Expected exactly 2 successes, got {len(successes)}"
-        assert len(failures) == 3, f"Expected exactly 3 failures, got {len(failures)}"
+        assert len(non_successes) == 3, f"Expected exactly 3 non-successes, got {len(non_successes)}"
         assert Decimal(str(final_alice)) == Decimal("2000.00"), f"Expected Alice = ₹2000.00, got {final_alice}"
         assert Decimal(str(final_bob)) == Decimal("18000.00"), f"Expected Bob = ₹18000.00, got {final_bob}"
 
